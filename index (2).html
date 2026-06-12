@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>دیپارتمنت روانشناسی افغانستان | آرامش و تعادل</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Vazirmatn + Poppins for numbers -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <!-- AOS Animation Library -->
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Vazirmatn', 'Poppins', sans-serif;
+      background: #fefaf2;
+      color: #1e2a1e;
+      line-height: 1.5;
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    :root {
+      --primary: #1f4f2b;
+      --primary-dark: #0f3a18;
+      --primary-light: #4c7a4b;
+      --accent: #e6b656;
+      --accent-deep: #d9a13b;
+      --cream: #fff9ef;
+      --soft-gray: #f5f2ea;
+      --shadow-card: 0 25px 40px -18px rgba(0, 0, 0, 0.12), 0 1px 3px rgba(0, 0, 0, 0.02);
+      --radius-xl: 40px;
+      --radius-lg: 28px;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Typography & animations */
+    h1 {
+      font-size: clamp(2.4rem, 8vw, 4.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      background: linear-gradient(135deg, #1f4f2b, #4c7a4b);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 5vw, 2.9rem);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--primary-dark);
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #2b4126;
+      padding: 6px 22px;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 253, 245, 0.96);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 14px 0;
+      border-bottom: 1px solid #efe4cf;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.45rem;
+      background: #ebf3e3;
+      padding: 8px 22px;
+      border-radius: 50px;
+      color: var(--primary);
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .logo i { margin-left: 6px; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 600;
+      color: #2c4529;
+      transition: 0.2s;
+      font-size: 1rem;
+    }
+    .nav-links a:hover { color: var(--accent-deep); transform: translateY(-2px); }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 70px;
+      background: linear-gradient(120deg, #fff8ea, #fdf6e6);
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: flex;
+      align-items: center;
+      gap: 55px;
+      flex-wrap: wrap;
+    }
+    .hero-content { flex: 1.2; }
+    .hero-image {
+      flex: 0.9;
+      text-align: center;
+    }
+    .hero-image img {
+      max-width: 100%;
+      border-radius: 64px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.4s ease;
+    }
+    .hero-image img:hover { transform: scale(1.02); }
+    .btn-group { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 30px; }
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      padding: 12px 34px;
+      border-radius: 100px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.25s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      letter-spacing: 0.3px;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-4px); box-shadow: 0 20px 25px -12px rgba(31, 79, 43, 0.4); }
+    .btn-outline {
+      border: 2px solid var(--primary);
+      background: transparent;
+      color: var(--primary);
+      padding: 10px 32px;
+      border-radius: 100px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+    .btn-outline:hover { background: var(--primary); color: white; border-color: var(--primary); }
+
+    /* Stats */
+    .stats-section {
+      padding: 70px 0;
+      background: white;
+    }
+    .stats-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 32px;
+    }
+    .stat-card {
+      background: var(--cream);
+      border-radius: 48px;
+      padding: 36px 28px;
+      text-align: center;
+      flex: 1;
+      min-width: 180px;
+      transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      box-shadow: var(--shadow-card);
+    }
+    .stat-card:hover { transform: translateY(-8px) scale(1.02); background: #fffef7; }
+    .stat-number .counter {
+      font-size: 3.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      direction: ltr;
+      font-family: 'Poppins', monospace;
+    }
+    .stat-number .plus { font-size: 2rem; font-weight: 700; }
+    .stat-label { font-weight: 600; margin-top: 12px; color: #4a6148; }
+
+    /* Services */
+    .services {
+      padding: 90px 0;
+      background: var(--soft-gray);
+    }
+    .section-header { text-align: center; margin-bottom: 60px; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 36px;
+    }
+    .service-card {
+      background: white;
+      border-radius: var(--radius-lg);
+      padding: 42px 20px;
+      text-align: center;
+      transition: all 0.4s ease;
+      box-shadow: 0 12px 24px -14px rgba(0, 0, 0, 0.05);
+    }
+    .service-card i {
+      font-size: 3.2rem;
+      color: var(--primary-light);
+      margin-bottom: 24px;
+      transition: all 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 40px -18px rgba(31, 79, 43, 0.2);
+    }
+    .service-card:hover i {
+      color: var(--accent-deep);
+      transform: scale(1.12) rotate(2deg);
+    }
+
+    /* Team */
+    .team-section {
+      padding: 90px 0;
+      background: white;
+    }
+    .team-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 38px;
+      margin-top: 20px;
+    }
+    .team-card {
+      background: #fffef8;
+      border-radius: 56px;
+      width: 270px;
+      padding: 28px 16px 32px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      transition: all 0.4s cubic-bezier(0.2, 0.8, 0.4, 1);
+    }
+    .team-card img {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      border: 4px solid var(--accent);
+      transition: 0.3s;
+    }
+    .team-card:hover {
+      transform: translateY(-12px);
+      background: #fffef5;
+    }
+    .team-card:hover img { border-color: var(--accent-deep); transform: scale(0.96); }
+
+    .group-banner {
+      background: linear-gradient(115deg, var(--primary-dark), #2b5e2b);
+      border-radius: 60px;
+      padding: 52px 32px;
+      text-align: center;
+      color: white;
+      margin-top: 80px;
+    }
+    .group-banner h3 { font-size: 2rem; margin-bottom: 14px; }
+    /* FAQ */
+    .faq-section {
+      padding: 90px 0;
+      background: var(--soft-gray);
+    }
+    .faq-accordion {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .faq-item {
+      background: white;
+      margin-bottom: 20px;
+      border-radius: 32px;
+      overflow: hidden;
+      transition: 0.2s;
+    }
+    .faq-question {
+      padding: 22px 32px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      background: white;
+      font-size: 1.05rem;
+    }
+    .faq-answer {
+      max-height: 0;
+      padding: 0 32px;
+      overflow: hidden;
+      transition: max-height 0.45s ease;
+      color: #4a5e48;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 280px;
+      padding: 0 32px 26px 32px;
+      border-top: 1px solid #f0e7d4;
+    }
+    .faq-question i { transition: transform 0.25s; }
+    .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+    /* Contact */
+    .contact-section {
+      padding: 90px 0;
+      background: white;
+    }
+    .contact-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      background: linear-gradient(125deg, #fffcf2, #fff9ec);
+      border-radius: 56px;
+      padding: 52px 48px;
+    }
+    .contact-info { flex: 1; }
+    .contact-info .contact-details { margin: 28px 0; }
+    .contact-info .contact-details p {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin: 20px 0;
+    }
+    /* شماره به راست */
+    .phone-row {
+      display: flex;
+      justify-content: flex-end;
+      direction: ltr;
+      gap: 8px;
+    }
+    .phone-row i {
+      order: 2;
+    }
+    .phone-row span {
+      order: 1;
+    }
+    .social-icons {
+      display: flex;
+      gap: 25px;
+      margin-top: 35px;
+    }
+    .social-icons a {
+      font-size: 2rem;
+      color: #4a6647;
+      transition: all 0.25s ease;
+    }
+    .social-icons a:hover {
+      transform: translateY(-8px) scale(1.12);
+    }
+    .social-icons a:nth-child(1):hover { color: #e4405f; }
+    .social-icons a:nth-child(2):hover { color: #0088cc; }
+    .social-icons a:nth-child(3):hover { color: #25D366; }
+
+    .contact-form { flex: 1; }
+    input, textarea {
+      width: 100%;
+      padding: 16px 24px;
+      border: 1px solid #e5dbc8;
+      border-radius: 60px;
+      background: white;
+      font-family: inherit;
+      margin-bottom: 18px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    textarea { border-radius: 32px; min-height: 110px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(230,182,86,0.2); }
+    .btn-submit {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 14px 28px;
+      border-radius: 100px;
+      font-weight: 700;
+      width: 100%;
+      font-size: 1rem;
+      transition: 0.2s;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .btn-submit:hover { background: var(--primary-dark); transform: translateY(-3px); box-shadow: 0 12px 20px rgba(31,79,43,0.3); }
+
+    footer {
+      background: #1a331c;
+      color: #e2efdd;
+      text-align: center;
+      padding: 38px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-grid { flex-direction: column; text-align: center; }
+      .btn-group { justify-content: center; }
+      .contact-wrapper { flex-direction: column; }
+      .phone-row { justify-content: flex-end; }
+    }
+    @media (max-width: 768px) {
+      .menu-toggle { display: block; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 18px;
+      }
+      .nav-links.show { display: flex; }
+      .stats-grid { gap: 18px; }
+      .team-card { width: 100%; max-width: 280px; }
+      .contact-wrapper { padding: 30px 24px; }
+    }
+    html { scroll-padding-top: 85px; }
+  </style>
+</head>
+<body>
+    <nav class="navbar">
+  <div class="container nav-container">
+    <a href="#" class="logo"><i class="fas fa-brain"></i> دیپارتمنت روانشناسی</a>
+    <button class="menu-toggle" id="mobileMenuBtn"><i class="fas fa-bars"></i></button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">خانه</a></li>
+      <li><a href="#services">خدمات</a></li>
+      <li><a href="#team">تیم ما</a></li>
+      <li><a href="#faq">پرسش‌ها</a></li>
+      <li><a href="#contact">تماس</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- Hero با عکس لوکس بدون شخص -->
+<section id="home" class="hero">
+  <div class="container hero-grid">
+    <div class="hero-content" data-aos="fade-right">
+      <span class="section-tag"><i class="fas fa-feather-alt"></i> جلسه اول رایگان</span>
+      <h1>ذهن خود را به آرامش حرفه‌ای بسپارید</h1>
+      <p style="font-size: 1.2rem; color: #4f624d;">دیار آرامش: روانشناسی مبتنی بر فرهنگ و ارزش‌های افغانستان. همراهی مطمئن برای رشد و تعادل.</p>
+      <div class="btn-group">
+        <a href="#contact" class="btn-primary"><i class="fas fa-calendar-check"></i> رزرو نوبت</a>
+        <a href="#services" class="btn-outline"><i class="fas fa-heart"></i> خدمات ما</a>
+      </div>
+    </div>
+    <div class="hero-image" data-aos="fade-left">
+      <img src="https://images.pexels.com/photos/4098235/pexels-photo-4098235.jpeg?auto=compress&cs=tinysrgb&w=600" alt="محیط آرامشبخش روانشناسی">
+    </div>
+  </div>
+</section>
+
+<!-- آمار با شمارنده JS -->
+<section class="stats-section" id="stats">
+  <div class="container stats-grid">
+    <div class="stat-card" data-aos="zoom-in"><div class="stat-number"><span class="counter" data-target="9">0</span><span class="plus">+</span></div><div class="stat-label">سال تجربه در سلامت روان</div></div>
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="100"><div class="stat-number"><span class="counter" data-target="215">0</span></div><div class="stat-label">مراجعین موفق</div></div>
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="200"><div class="stat-number"><span class="counter" data-target="63">0</span><span class="plus">+</span></div><div class="stat-label">کارگاه و دوره تخصصی</div></div>
+    <div class="stat-card" data-aos="zoom-in" data-aos-delay="300"><div class="stat-number"><span class="counter" data-target="1240">0</span><span class="plus">+</span></div><div class="stat-label">جلسه درمانی موفق</div></div>
+  </div>
+</section>
+
+<!-- خدمات با انیمیشن -->
+<section id="services" class="services">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">راهکارهای ما</span>
+      <h2>خدمات روانشناسی مدرن</h2>
+    </div>
+    <div class="services-grid">
+      <div class="service-card" data-aos="flip-up"><i class="fas fa-user-md"></i><h3>مشاوره فردی</h3><p>درمان اختلالات اضطراب، افسردگی، افزایش خودآگاهی</p></div>
+      <div class="service-card" data-aos="flip-up" data-aos-delay="100"><i class="fas fa-hand-holding-heart"></i><h3>زوج و خانواده</h3><p>حل تعارضات زناشویی، بهبود ارتباط و بازسازی اعتماد</p></div>
+      <div class="service-card" data-aos="flip-up" data-aos-delay="200"><i class="fas fa-chalkboard-user"></i><h3>کارگاه‌های گروهی</h3><p>مدیریت خشم، فرزندپروری مثبت، تاب‌آوری</p></div>
+      <div class="service-card" data-aos="flip-up" data-aos-delay="300"><i class="fas fa-video"></i><h3>رواندرمانی آنلاین</h3><p>دسترسی آسان از هر نقطه افغانستان، با رعایت حریم خصوصی</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- تیم ما -->
+<section id="team" class="team-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">متخصصین همراه</span>
+      <h2>تیم روانشناسی ما</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card" data-aos="fade-up" data-aos-delay="0"><img src="https://randomuser.me/api/portraits/women/45.jpg" alt="دکتر سارا احمدی"><h3>دکتر سارا احمدی</h3><p>روانشناس بالینی</p></div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="100"><img src="https://randomuser.me/api/portraits/men/32.jpg" alt="دکتر رامین کریمی"><h3>دکتر رامین کریمی</h3><p>مشاور خانواده</p></div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="200"><img src="https://randomuser.me/api/portraits/women/68.jpg" alt="لیلا حسینی"><h3>لیلا حسینی</h3><p>درمانگر گروهی</p></div>
+      <div class="team-card" data-aos="fade-up" data-aos-delay="300"><img src="https://randomuser.me/api/portraits/men/91.jpg" alt="فرهاد نوری"><h3>فرهاد نوری</h3><p>عصب روانشناس</p></div>
+    </div>
+    <div class="group-banner" data-aos="zoom-in-up">
+      <i class="fas fa-people-arrows" style="font-size: 3rem;"></i>
+      <h3>گروه‌های حمایتی و مشاوره جمعی</h3>
+      <p>با فرهنگ همدلی افغانستان، جلسات گروهی برای ارتقاء سلامت روان و همبستگی اجتماعی</p>
+      <a href="#contact" class="btn-primary" style="background: #e6b656; color: #1f3a1f;">عضویت در گروه‌ها <i class="fas fa-arrow-left"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- سوالات متداول فرهنگ محور -->
+<section id="faq" class="faq-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">دانستنی‌ها</span>
+      <h2>پرسش‌های رایج درباره سلامت روان در افغانستان</h2>
+    </div>
+    <div class="faq-accordion">
+      <div class="faq-item active"><div class="faq-question">در فرهنگ افغانستان صحبت از مشکلات روانی تابو است، چطور می‌توانم کمک بگیرم؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">ما با رعایت کامل محرمانگی و با احترام به ارزش‌های فرهنگی، فضایی امن فراهم کرده‌ایم. جلسات به صورت خصوصی و بدون انگ اجتماعی برگزار می‌شود.</div></div>
+      <div class="faq-item"><div class="faq-question">آیا مشاوره با توجه به مسائل جنگ و مهاجرت (در افغانستان) تخصصی است؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">بله، تیم ما در زمینه تروما، استرس پس از سانحه و بهبودی پس از مهاجرت و بحران‌های اجتماعی تخصص دارد و تجربه کار با جامعه افغان را دارد.</div></div>
+      <div class="faq-item"><div class="faq-question">هزینه جلسات چقدر است؟ آیا تخفیف برای خانواده‌های کم‌بضاعت دارید؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">هزینه‌ها بر اساس درآمد و نوع جلسات تعیین می‌شود. ما تعرفه‌های منعطف و صندوق حمایت اجتماعی داریم.</div></div>
+      <div class="faq-item"><div class="faq-question">آیا مشاوره آنلاین برای ولایت‌های دورافتاده مانند بدخشان و نیمروز قابل دسترس است؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">قطعا، بستر آنلاین ما با اینترنت کم‌حجم نیز سازگار است و می‌توانید از هر نقطه کشور جلسات ویدئویی یا تلفنی داشته باشید.</div></div>
+      <div class="faq-item"><div class="faq-question">آیا جلسات گروهی ویژه بانوان افغانستان برگزار می‌شود؟ <i class="fas fa-chevron-down"></i></div><div class="faq-answer">بله، گروه‌های توانمندسازی بانوان و مدیریت استرس با راهنمایی مشاوران زن هر هفته برگزار می‌گردد.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- تماس با ما: شماره به راست + آیکون‌ها -->
+<section id="contact" class="contact-section">
+  <div class="container">
+    <div class="section-header" data-aos="fade-up">
+      <span class="section-tag">در تماس باشید</span>
+      <h2>ما آماده شنیدن صدای شما هستیم</h2>
+    </div>
+    <div class="contact-wrapper" data-aos="fade-up">
+      <div class="contact-info">
+        <h3 style="color: var(--primary-dark);"><i class="fas fa-map-pin"></i> دفتر مرکزی هرات</h3>
+        <div class="contact-details">
+          <p><i class="fas fa-location-dot"></i> خیابان انقلاب، برج تخصصی روانشناسی، طبقه سوم</p>
+          <p class="phone-row"><i class="fas fa-phone-alt"></i> <span dir="ltr">+۹۳ ۷۸۹ ۱۲۳ ۴۵۶۷</span></p>
+          <p><i class="fas fa-envelope"></i> info@psy-afghan.af</p>
+          <p><i class="fas fa-clock"></i> شنبه تا چهارشنبه ۸:۳۰ الی ۱۷:۰۰</p>
+          </div>
+        <div class="social-icons">
+          <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-telegram"></i></a>
+          <a href="#" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <form id="expertForm">
+          <input type="text" placeholder="نام و نام خانوادگی" required>
+          <input type="tel" placeholder="شماره تماس" required>
+          <input type="email" placeholder="آدرس ایمیل">
+          <textarea placeholder="مشکل خود را مختصر شرح دهید ..."></textarea>
+          <button type="submit" class="btn-submit"><i class="fas fa-check-circle"></i> درخواست مشاوره </button>
+          <p style="font-size: 0.7rem; margin-top: 12px;">جلسه اول بدون هزینه – اطلاعات شما نزد ما محفوظ است</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>© ۱۴۰۴ - دیپارتمنت روانشناسی افغانستان | همراه با احترام به ارزش‌های فرهنگی و روانشناسی نوین</p>
+    <p><i class="fas fa-seedling"></i> تلفیق علم و همدلی برای جامعه سالم‌تر</p>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  // Initialize AOS
+  AOS.init({ duration: 800, once: true, easing: 'ease-out-cubic' });
+
+  // Mobile menu toggle
+  const menuBtn = document.getElementById('mobileMenuBtn');
+  const navUl = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navUl.classList.toggle('show'));
+  document.querySelectorAll('.nav-links a').forEach(link => link.addEventListener('click', () => navUl.classList.remove('show')));
+
+  // Counter with Intersection Observer + smooth animation
+  const counters = document.querySelectorAll('.counter');
+  let counted = false;
+  const startCounters = () => {
+    counters.forEach(counter => {
+      const target = parseInt(counter.getAttribute('data-target'));
+      let current = 0;
+      const duration = 1500; // ms
+      const stepTime = 20;
+      const steps = duration / stepTime;
+      const increment = target / steps;
+      let step = 0;
+      const interval = setInterval(() => {
+        step++;
+        current += increment;
+        if (step >= steps) {
+          counter.innerText = target;
+          clearInterval(interval);
+        } else {
+          counter.innerText = Math.floor(current);
+        }
+      }, stepTime);
+    });
+  };
+
+  const statsObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting && !counted) {
+      counted = true;
+      startCounters();
+      statsObserver.disconnect();
+    }
+  }, { threshold: 0.3 });
+  const statSection = document.querySelector('.stats-section');
+  if (statSection) statsObserver.observe(statSection);
+
+  // FAQ accordion
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach(item => {
+    const question = item.querySelector('.faq-question');
+    question.addEventListener('click', () => {
+      const isActive = item.classList.contains('active');
+      faqItems.forEach(i => i.classList.remove('active'));
+      if (!isActive) item.classList.add('active');
+    });
+  });
+
+  // Form submission
+  const contactForm = document.getElementById('expertForm');
+  contactForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    alert('✅ درخواست مشاوره شما ثبت شد. کارشناسان ما ظرف ۲۴ ساعت با شما تماس می‌گیرند.');
+    contactForm.reset();
+  });
+</script>
+</body>
+</html>
